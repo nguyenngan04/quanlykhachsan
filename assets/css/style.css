@@ -1,0 +1,657 @@
+:root{
+  --primary: #7a7568;
+  --accent: #a8a399;
+  --bg: #f0eeeb;
+  --card-bg: rgba(250,249,247,0.95);
+  --dark-gray: #605e5e;
+  --text-primary: #605e5e;
+  --text-secondary: #707070;
+  --border-light: #d9d5cf;
+  --border-accent: #a8a399;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  letter-spacing:.2px;
+}
+
+.navbar{
+  background: linear-gradient(90deg, #7a7568, #8b8578);
+  padding:12px 0;
+  box-shadow:0 6px 25px rgba(122,117,104,0.3);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.navbar a{
+  color:#f5f1ed !important;
+  font-weight:500;
+}
+.navbar a:hover{
+  color:#f5e6d3 !important;
+}
+
+/* Emphasize hotel name in the navbar */
+.navbar-brand .hotel-name{
+  color:#ffffff;
+  font-weight:900;
+  font-size:28px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  text-shadow:0 6px 20px rgba(0,0,0,0.6);
+  transition:color .18s, transform .18s, text-shadow .18s;
+}
+.navbar-brand .hotel-name:hover{
+  color:var(--accent);
+  transform:translateY(-2px) scale(1.02);
+  text-shadow:0 8px 28px rgba(0,0,0,0.65);
+}
+
+.brand-mark{
+  width: 64px;
+  height:64px;
+  border-radius:12px;
+  /* Revert to original brand image */
+  background: url('https://i.pinimg.com/1200x/ea/34/80/ea34803de768903b5d76b4d3f0ca9e79.jpg') center center/cover no-repeat;
+  box-shadow:0 5px 18px rgba(168,163,153,0.4);
+}
+
+.hero{
+  padding:120px 0 65px;
+  background:url('https://nld.mediacdn.vn/2018/12/15/hotel-de-la-coupole-mgallery-by-sofitel-22-1544867380836459285330.jpg') center center/cover no-repeat;
+  border-radius:14px;
+  margin-top:56px;
+  color:#ffffff;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(122,117,104,0.35);
+  
+}
+.hero::after{
+  content:'';
+  position:absolute; inset:0;
+  /* Darker, neutral overlay improves text contrast without changing image */
+  background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.32));
+}
+.hero .hero-inner{
+  position:relative;
+  z-index:2;
+  padding:40px;
+}
+.hero h1{
+  font-size:72px;
+  font-weight:800;
+  letter-spacing:2px;
+  /* Use high-contrast white and a subtle dark shadow for readability */
+  color:#ffffff;
+  text-shadow:0 4px 18px rgba(0,0,0,0.65);
+}
+
+@media (max-width:780px){
+  .navbar-brand .hotel-name{ font-size:18px; }
+  .brand-mark{ width:44px; height:44px; }
+  .hero h1{ font-size:34px; }
+}
+.hero .lead{
+  font-size:20px;
+  color: #ffffff;
+  opacity:1;
+}
+
+.btn-cta{
+  background:#786f63;
+  border:none;
+  color:#ffffff;
+  padding:12px 28px;
+  font-weight:600;
+  border-radius:12px;
+  transition:.18s;
+  box-shadow:0 8px 25px rgba(0,0,0,0.25);
+}
+.btn-cta:hover{
+  background:#555555;
+  color:#ffffff;
+  transform:translateY(-2px);
+}
+
+.card{
+  background:var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius:14px;
+  box-shadow:0 8px 20px rgba(122,117,104,0.1);
+  transition:.25s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(122,117,104,0.15);
+  border-color: var(--border-accent);
+}
+
+.room-card img{
+  height:220px;
+  object-fit:cover;
+  border-top-left-radius:14px;
+  border-top-right-radius:14px;
+}
+
+.price-tag{
+  font-weight:700;
+  color:#8b8578;
+  font-size:20px;
+  text-shadow: 0 1px 2px rgba(122,117,104,0.2);
+}
+
+.site-footer{
+  /* Gray beige pastel gradient - soft and elegant */
+  background: linear-gradient(180deg, #e8e6e3 0%, #ddd9d4 50%, #d4cfc8 100%);
+  color: var(--text-primary);
+  margin-top:60px;
+  padding:48px 0 28px;
+  border-top:3px solid var(--accent);
+  box-shadow: 0 -8px 30px rgba(168,163,153,0.2), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.site-footer .footer-inner{
+  display:flex;
+  gap:32px;
+  flex-wrap:wrap;
+  align-items:flex-start;
+}
+.site-footer h5{
+  color: var(--primary);
+  margin-bottom:12px;
+  font-weight:700;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+}
+.site-footer p, .site-footer small{ color: var(--text-secondary); }
+.site-footer .footer-col{ flex:1 1 220px; }
+.site-footer .footer-links a{ display:block; color: var(--text-primary); margin-bottom:8px; text-decoration:underline; transition:.18s; }
+.site-footer .footer-links a:hover{ color:var(--accent); }
+.site-footer .contact-item{ margin-bottom:8px; color: var(--text-secondary); }
+.site-footer .newsletter input[type="email"]{ width:100%; padding:10px 12px; border-radius:8px; border:2px solid var(--border-accent); background:#ffffff; color: var(--text-primary); }
+.site-footer .newsletter button{ margin-top:8px; }
+.site-footer .socials a{ display:inline-block; margin-right:8px; width:36px; height:36px; border-radius:8px; background:#ffffff; color:var(--accent); display:flex; align-items:center; justify-content:center; text-decoration:none; font-weight:700; transition:.18s; border:2px solid var(--accent); }
+.site-footer .socials a:hover{ background:var(--accent); color:#ffffff; transform:translateY(-2px); }
+.site-footer .site-bottom{ border-top:1px solid var(--border-light); margin-top:18px; padding-top:14px; text-align:center; font-size:14px; color: var(--text-secondary); }
+.site-footer .site-bottom{ border-top:1px solid rgba(255,255,255,0.1); margin-top:18px; padding-top:14px; text-align:center; font-size:14px; color:#b0b0b0; }
+
+@media (max-width:780px){
+  .site-footer .footer-inner{ flex-direction:column; }
+}
+
+.form-control{
+  border-radius:12px;
+  border:2px solid var(--border-light);
+  color: var(--text-primary);
+  background: #fafafa;
+}
+.form-control:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 10px rgba(168,163,153,0.4);
+  background: #ffffff;
+}
+
+.btn-login{
+  background:#6f6659 !important;
+  color:#fff !important;
+  border:none !important;
+  opacity:1 !important;
+  cursor:pointer !important;
+  border-radius:12px;
+  padding:10px 28px;
+  font-weight:600;
+  box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
+.btn-login:hover{
+  background:#555555 !important;
+  color:#ffffff !important;
+  transform:translateY(-2px);
+}
+
+/* Make outline/login buttons share the same frame in navbar */
+.navbar .btn-outline-light{
+  color:#f0eeeb;
+  background:transparent;
+  border:2px solid #d9d5cf;
+  padding:10px 28px;
+  border-radius:12px;
+  font-weight:600;
+  box-shadow: none;
+  transition: background .18s, transform .12s, color .12s, border-color .18s;
+}
+.navbar .btn-outline-light:hover{
+  background:#555555;
+  border-color:#555555;
+  color:#ffffff;
+  transform:translateY(-2px);
+}
+
+/* Room card hover effects */
+.room-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(122,117,104,0.25) !important;
+}
+
+.room-card:hover img {
+  transform: scale(1.08);
+}
+
+.card img {
+  transition: transform 0.3s ease;
+}
+
+.gallery-line {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+.gallery-line::-webkit-scrollbar {
+    height: 6px;
+}
+.gallery-line::-webkit-scrollbar-thumb {
+    background: #b3ada0;
+    border-radius: 4px;
+}
+.gallery-line::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+.thumb {
+    width: 130px;
+    height: 95px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid #d9d5cf;
+    cursor: pointer;
+    transition: 0.25s;
+}
+.thumb:hover {
+    transform: scale(1.05);
+    border-color: var(--accent);
+}
+.thumb.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(168,163,153,0.6);
+}
+
+#mainImage {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #f0eeeb;
+    border: 2px solid #d9d5cf;
+}
+.table {
+    border-color: var(--border-light);
+}
+.table td, .table th {
+    vertical-align: middle !important;
+    border-color: var(--border-light) !important;
+    color: var(--text-primary);
+}
+.table thead th {
+    background: #f0eeeb;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.badge-status {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.badge-pending {
+    background: #b3ada0;
+    color: #fff;
+}
+.badge-confirmed {
+    background: #8a9a80;
+    color: #fff;
+}
+.badge-cancelled {
+    background: #a88080;
+    color: #fff;
+}
+
+.action-btns form {
+    display: inline-block;
+}
+
+.action-btns .btn {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin: 1px;
+    border: 1px solid var(--border-light);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #8b8578 0%, #9a9488 100%);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-bottom: 2px solid var(--border-accent);
+}
+
+/* ========================================
+   ADMIN PANEL STYLING - Brown Beige Theme
+   ======================================== */
+
+/* Admin Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #9a9488 0%, #8b8578 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(139, 133, 120, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #555555 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #b3ada0 0%, #a39d91 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(179, 173, 160, 0.3);
+}
+
+.btn-warning:hover {
+  background: #555555 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #9fa8ad 0%, #8a959a 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(159, 168, 173, 0.3);
+}
+
+.btn-info:hover {
+  background: #555555 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #8a9a80 0%, #7a8a70 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(138, 154, 128, 0.3);
+}
+
+.btn-success:hover {
+  background: #555555 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #a88080 0%, #987070 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(168, 128, 128, 0.3);
+}
+
+.btn-danger:hover {
+  background: #555555 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #b3ada0 0%, #a39d91 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+  background: #555555 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+/* Admin Alerts */
+.alert {
+    border-radius: 12px;
+    border: 2px solid;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: #f0f5f0;
+    border-color: #8a9a80;
+    color: #566050;
+}
+
+.alert-warning {
+    background: #f5f4f2;
+    border-color: #b3ada0;
+    color: #6b6760;
+}
+
+.alert-danger {
+    background: #f5eeee;
+    border-color: #a88080;
+    color: #6b5050;
+}
+
+.alert-info {
+    background: #eff2f3;
+    border-color: #9fa8ad;
+    color: #5a6368;
+}
+
+/* Admin Badges */
+.badge {
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.bg-primary {
+    background: linear-gradient(135deg, #9a9488 0%, #8b8578 100%) !important;
+}
+
+.badge.bg-warning {
+    background: #b3ada0 !important;
+    color: #ffffff;
+}
+
+.badge.bg-info {
+    background: #9fa8ad !important;
+    color: #ffffff;
+}
+
+.badge.bg-success {
+    background: #8a9a80 !important;
+    color: #ffffff;
+}
+
+/* Admin Tables */
+.table {
+    border-color: var(--border-light);
+}
+
+.table thead {
+    background: linear-gradient(135deg, #e8e6e3 0%, #ddd9d4 100%);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background: #f5f3f0;
+}
+
+.table-light {
+    background: #f0eeeb;
+}
+
+/* Admin Cards */
+.card {
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+}
+
+.card-header.bg-primary {
+    background: linear-gradient(135deg, #8b8578 0%, #9a9488 100%) !important;
+    color: #ffffff;
+    font-weight: 600;
+    border: none;
+}
+
+/* Admin Forms */
+.form-select {
+    border: 2px solid var(--border-light);
+    border-radius: 8px;
+    color: var(--text-primary);
+}
+
+.form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 8px rgba(168, 163, 153, 0.4);
+}
+
+/* Admin Page Title */
+h3, h4, h5 {
+    color: var(--primary);
+}
+
+/* Admin Button Group */
+.btn-group .btn {
+    border-radius: 6px !important;
+    margin: 0 2px;
+}
+
+.btn-outline-primary {
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+.btn-outline-primary:hover {
+  background: #555555;
+  color: #ffffff;
+}
+
+.btn-outline-secondary {
+    color: var(--text-secondary);
+    border: 2px solid var(--border-light);
+}
+
+.btn-outline-secondary:hover {
+  background: #555555;
+  color: #ffffff;
+}
+
+.btn-outline-success {
+    color: #8a9a80;
+    border: 2px solid #8a9a80;
+}
+
+.btn-outline-success:hover {
+  background: #555555;
+  color: #ffffff;
+}
+
+.btn-outline-danger {
+    color: #a88080;
+    border: 2px solid #a88080;
+}
+
+.btn-outline-danger:hover {
+  background: #555555;
+  color: #ffffff;
+}
+
+.btn-outline-info {
+    color: #9fa8ad;
+    border: 2px solid #9fa8ad;
+}
+
+.btn-outline-info:hover {
+  background: #555555;
+  color: #ffffff;
+}
+
+.btn-outline-warning {
+    color: #b3ada0;
+    border: 2px solid #b3ada0;
+}
+
+.btn-outline-warning:hover {
+  background: #555555;
+  color: #ffffff;
+}
+
+/* Highlight for walk-in / counter bookings (pastel blue theme) */
+.card-walkin{
+  border: 1px solid rgba(30,130,255,0.12);
+  box-shadow: 0 18px 40px rgba(30,130,255,0.06);
+}
+.card-walkin .card-header{
+  /* Sage green similar to provided image */
+  background: linear-gradient(90deg, #9fb7a0 0%, #86a68a 100%);
+  border-bottom: none;
+  color: #ffffff; /* white text like image */
+  font-weight:800;
+  font-size:18px;
+  letter-spacing:0.3px;
+  text-shadow:0 1px 0 rgba(0,0,0,0.08);
+  border-radius: 8px; /* slightly rounded like the pill */
+  padding: 10px 16px;
+  display: inline-block;
+}
+.card-walkin .card-body{
+  background: linear-gradient(180deg, rgba(129,212,250,0.04), rgba(255,255,255,0.0));
+}
+.card-walkin .btn-success{
+  background: linear-gradient(90deg, #9fb7a0 0%, #86a68a 100%) !important; /* match header sage */
+  border-color: #729772 !important;
+  color: #ffffff !important;
+}
+.card-walkin .btn-success:hover{
+  background: #555555 !important;
+  border-color: #555555 !important;
+}
+
+/* Highlight single-result booking row: pastel blue background + dark text */
+.table-row-highlight td{
+  /* keep background unchanged; emphasize text instead */
+  background: none !important;
+  color: #04264b; /* dark navy for strong contrast */
+  font-weight:800;
+  font-size:1.02rem;
+  letter-spacing:0.2px;
+  text-shadow:0 1px 0 rgba(255,255,255,0.6);
+  border-left:6px solid rgba(159,183,160,0.9); /* subtle sage bar to indicate highlight */
+  padding-left:12px;
+}
+
+/* Make the highlighted list header text stand out when single result */
+.highlight-list-header h5{
+  color: #04264b; /* dark navy */
+  font-weight:800;
+}
